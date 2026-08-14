@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposta de Gestão de Instagram – Lemavi Arquitetura</title>
+  <meta name="description" content="Proposta comercial de gestão e estratégia de Instagram para Lemavi Arquitetura Integrada." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:    #F7F3EE;
+      --sand:     #E8DDD0;
+      --terra:    #C4A882;
+      --bronze:   #9E7B56;
+      --charcoal: #2B2B2B;
+      --dark:     #1A1A1A;
+      --white:    #FFFFFF;
+      --accent:   #B8895A;
+      --light-gray: #F0EBE4;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--dark) 0%, #2e2620 60%, #3d3028 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 0%, rgba(196,168,130,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 80%, rgba(158,123,86,0.12) 0%, transparent 60%);
+    }
+
+    .hero-tag {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 32px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-tag::before, .hero-tag::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--terra);
+      opacity: 0.6;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      max-width: 760px;
+      position: relative;
+      margin-bottom: 8px;
+    }
+    .hero h1 span { color: var(--terra); }
+
+    .hero-sub {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      color: var(--sand);
+      font-weight: 400;
+      font-style: italic;
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    .hero-desc {
+      max-width: 640px;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.6);
+      position: relative;
+      margin-bottom: 52px;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      position: relative;
+      margin-bottom: 60px;
+    }
+    .pill {
+      background: rgba(196,168,130,0.12);
+      border: 1px solid rgba(196,168,130,0.3);
+      color: var(--terra);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 10px 22px;
+      border-radius: 100px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-date {
+      position: relative;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* SCROLL INDICATOR */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.4;
+    }
+    .scroll-indicator span { font-size: 0.7rem; letter-spacing: 0.15em; color: var(--sand); text-transform: uppercase; }
+    .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--terra), transparent); animation: scrollDown 1.8s ease-in-out infinite; }
+    @keyframes scrollDown { 0%,100%{opacity:0;transform:scaleY(0);transform-origin:top} 50%{opacity:1;transform:scaleY(1)} }
+
+    /* SECTION */
+    section { padding: 90px 24px; }
+    .container { max-width: 980px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-label::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--accent); opacity: 0.4; }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--charcoal);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .section-body {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #5a5a5a;
+      max-width: 680px;
+    }
+
+    /* PONTO DE PARTIDA */
+    #ponto { background: var(--white); }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-top: 48px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 48px rgba(0,0,0,0.07);
+    }
+    @media(max-width:640px){ .compare-grid { grid-template-columns: 1fr; } }
+
+    .compare-card { padding: 40px 36px; position: relative; }
+    .compare-card.hoje { background: #2B2B2B; }
+    .compare-card.oport { background: var(--dark); }
+
+    .compare-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .compare-card.hoje h3 { color: #888; }
+    .compare-card.oport h3 { color: var(--terra); }
+
+    .compare-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .compare-list li { font-size: 0.92rem; line-height: 1.6; padding-left: 18px; position: relative; }
+    .compare-card.hoje .compare-list li { color: rgba(255,255,255,0.55); }
+    .compare-card.hoje .compare-list li::before { content: '\2014'; position: absolute; left: 0; color: #555; }
+    .compare-card.oport .compare-list li { color: rgba(255,255,255,0.8); }
+    .compare-card.oport .compare-list li::before { content: '\2192'; position: absolute; left: 0; color: var(--terra); }
+
+    /* OBJETIVO */
+    #objetivo { background: var(--light-gray); }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 16px;
+      margin-top: 52px;
+    }
+    @media(max-width:700px){ .pillars { grid-template-columns: 1fr 1fr; } }
+
+    .pillar {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .pillar:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+
+    .pillar-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--sand);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .pillar h4 { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+
+    .objetivo-quote {
+      margin-top: 52px;
+      padding: 40px 48px;
+      background: var(--dark);
+      border-radius: 16px;
+      color: var(--white);
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      font-style: italic;
+      line-height: 1.7;
+      position: relative;
+    }
+    .objetivo-quote::before {
+      content: '\201C';
+      position: absolute;
+      top: 16px; left: 32px;
+      font-size: 6rem;
+      color: var(--terra);
+      opacity: 0.3;
+      line-height: 1;
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* ENTREGAS */
+    #entregas { background: var(--white); }
+
+    .deliveries-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+      margin-top: 52px;
+    }
+    @media(max-width:700px){ .deliveries-grid { grid-template-columns: 1fr; } }
+
+    .delivery-card {
+      border: 1px solid var(--sand);
+      border-radius: 20px;
+      padding: 36px 28px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .delivery-card:hover { border-color: var(--terra); box-shadow: 0 8px 32px rgba(196,168,130,0.15); }
+
+    .delivery-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--terra), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.4rem;
+    }
+
+    .delivery-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--charcoal); margin-bottom: 6px; }
+    .delivery-freq { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; margin-bottom: 20px; }
+    .delivery-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .delivery-list li { font-size: 0.88rem; color: #666; line-height: 1.5; padding-left: 16px; position: relative; }
+    .delivery-list li::before { content: '\00B7'; position: absolute; left: 4px; color: var(--terra); font-size: 1.2rem; top: -1px; }
+
+    /* FUNCIONAMENTO */
+    #funcionamento { background: var(--dark); }
+    #funcionamento .section-title { color: var(--white); }
+    #funcionamento .section-label { color: var(--terra); }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 0;
+      margin-top: 52px;
+      position: relative;
+    }
+    @media(max-width:640px){ .flow { grid-template-columns: 1fr 1fr; } }
+
+    .flow::before {
+      content: '';
+      position: absolute;
+      top: 36px; left: 12.5%; right: 12.5%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--terra), transparent);
+    }
+    @media(max-width:640px){ .flow::before { display: none; } }
+
+    .flow-step { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 16px 32px; }
+    .flow-num {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      border: 1px solid rgba(196,168,130,0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--terra);
+      background: rgba(196,168,130,0.06);
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .flow-step h4 { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terra); margin-bottom: 10px; }
+    .flow-step p { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.6; }
+
+    /* ACOMPANHAMENTO */
+    #acompanhamento { background: var(--light-gray); }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 52px;
+    }
+    @media(max-width:640px){ .metrics-grid { grid-template-columns: 1fr 1fr; } }
+
+    .metric-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+      transition: transform 0.3s;
+    }
+    .metric-card:hover { transform: translateY(-4px); }
+    .metric-icon { font-size: 1.5rem; margin-bottom: 12px; }
+    .metric-card h4 { font-size: 0.88rem; font-weight: 600; color: var(--charcoal); margin-bottom: 4px; }
+    .metric-card p { font-size: 0.8rem; color: #888; line-height: 1.5; }
+
+    .disclaimer {
+      margin-top: 36px;
+      padding: 24px 28px;
+      border-left: 3px solid var(--terra);
+      background: var(--white);
+      border-radius: 0 12px 12px 0;
+      font-size: 0.88rem;
+      color: #666;
+      line-height: 1.7;
+    }
+    .disclaimer strong { color: var(--charcoal); }
+
+    /* INVESTIMENTO */
+    #investimento { background: var(--white); }
+
+    .pricing-block {
+      margin-top: 52px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media(max-width:600px){ .pricing-block { grid-template-columns: 1fr; } }
+
+    .price-card { border-radius: 20px; padding: 44px 40px; position: relative; overflow: hidden; }
+    .price-card.special { background: linear-gradient(135deg, var(--dark) 0%, #2e2620 100%); color: var(--white); }
+    .price-card.regular { background: var(--cream); color: var(--charcoal); border: 1px solid var(--sand); }
+
+    .price-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 20px; }
+    .price-card.special .price-tag { color: var(--terra); }
+    .price-card.regular .price-tag { color: #888; }
+
+    .price-value { font-family: 'Playfair Display', serif; font-size: 3.2rem; font-weight: 700; line-height: 1; margin-bottom: 6px; }
+    .price-card.special .price-value { color: var(--white); }
+    .price-card.regular .price-value { color: var(--charcoal); }
+
+    .price-period { font-size: 0.85rem; margin-bottom: 28px; }
+    .price-card.special .price-period { color: rgba(255,255,255,0.45); }
+    .price-card.regular .price-period { color: #888; }
+
+    .price-note { font-size: 0.85rem; line-height: 1.65; }
+    .price-card.special .price-note { color: rgba(255,255,255,0.55); }
+    .price-card.regular .price-note { color: #666; }
+
+    .badge {
+      position: absolute; top: 28px; right: 28px;
+      background: var(--terra); color: var(--white);
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 6px 14px; border-radius: 100px;
+    }
+
+    .incluso-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--charcoal); margin: 52px 0 24px; }
+
+    .incluso-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media(max-width:500px){ .incluso-grid { grid-template-columns: 1fr; } }
+
+    .incluso-item {
+      background: var(--light-gray); border-radius: 12px; padding: 16px 20px;
+      font-size: 0.88rem; color: #555; display: flex; gap: 12px;
+      align-items: flex-start; line-height: 1.5;
+    }
+    .incluso-item .check { color: var(--accent); font-weight: 700; margin-top: 1px; flex-shrink: 0; }
+
+    /* PROXIMO */
+    #proximo { background: linear-gradient(135deg, var(--dark) 0%, #2e2620 100%); }
+    .prox-inner { text-align: center; max-width: 640px; margin: 0 auto; }
+    #proximo .section-title { color: var(--white); }
+    #proximo .section-label { color: var(--terra); justify-content: center; }
+    #proximo .section-label::after { display: none; }
+
+    .prox-text { font-size: 1rem; line-height: 1.8; color: rgba(255,255,255,0.55); margin: 0 auto 44px; }
+
+    .prox-step {
+      display: inline-flex; flex-direction: column; align-items: center;
+      background: rgba(196,168,130,0.1); border: 1px solid rgba(196,168,130,0.25);
+      border-radius: 16px; padding: 28px 36px;
+      font-size: 0.92rem; color: rgba(255,255,255,0.7); line-height: 1.7;
+      backdrop-filter: blur(8px);
+    }
+    .prox-step strong { color: var(--terra); display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 8px; }
+
+    /* FOOTER */
+    footer { background: var(--dark); padding: 36px 24px; text-align: center; border-top: 1px solid rgba(196,168,130,0.15); }
+    footer p { font-size: 0.8rem; color: rgba(255,255,255,0.25); letter-spacing: 0.05em; }
+    footer span { color: var(--terra); }
+
+    /* ANIMATIONS */
+    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 18px 40px; display: flex; align-items: center; justify-content: space-between; transition: background 0.4s; }
+    nav.scrolled { background: rgba(26,26,26,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(196,168,130,0.12); }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--white); letter-spacing: 0.04em; }
+    .nav-logo span { color: var(--terra); }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--terra); }
+    @media(max-width:580px){ .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Lemavi <span>&middot;</span> Proposta</div>
+  <div class="nav-links">
+    <a href="#ponto">Diagn&oacute;stico</a>
+    <a href="#entregas">Entregas</a>
+    <a href="#investimento">Investimento</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-tag">Proposta Comercial</div>
+  <h1>Gest&atilde;o e Estrat&eacute;gia<br />de <span>Instagram</span></h1>
+  <p class="hero-sub">Lemavi Arquitetura Integrada</p>
+  <p class="hero-desc">
+    Uma proposta para transformar o Instagram da Lemavi em uma presen&ccedil;a digital mais ativa, profissional e estrat&eacute;gica &mdash; com foco em Stories e Feed para construir confian&ccedil;a, autoridade e interesse pela marca.
+  </p>
+  <div class="hero-pills">
+    <span class="pill">&#128241; Stories + Relacionamento</span>
+    <span class="pill">&#128197; Feed 3&times; por semana</span>
+    <span class="pill">&#127916; At&eacute; 2 Reels/m&ecirc;s</span>
+  </div>
+  <div class="hero-date">Agosto / 2026</div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Role para ver</span>
+  </div>
+</section>
+
+<!-- 01. PONTO DE PARTIDA -->
+<section id="ponto">
+  <div class="container">
+    <div class="section-label fade-up">01 &mdash; Diagn&oacute;stico</div>
+    <h2 class="section-title fade-up">Ponto de partida</h2>
+    <p class="section-body fade-up">
+      O perfil da Lemavi j&aacute; possui identidade visual e portf&oacute;lio que podem ser explorados. O principal espa&ccedil;o de melhoria est&aacute; na consist&ecirc;ncia e na qualidade da comunica&ccedil;&atilde;o, especialmente nos Stories.
+    </p>
+    <div class="compare-grid fade-up">
+      <div class="compare-card hoje">
+        <h3>&#128205; Hoje</h3>
+        <ul class="compare-list">
+          <li>Perfil com per&iacute;odos de pouca movimenta&ccedil;&atilde;o</li>
+          <li>Stories sem planejamento editorial definido</li>
+          <li>Conte&uacute;dos nem sempre aproveitam bastidores e processos</li>
+          <li>Feed funciona mais como portf&oacute;lio pontual</li>
+        </ul>
+      </div>
+      <div class="compare-card oport">
+        <h3>&#10022; Oportunidade</h3>
+        <ul class="compare-list">
+          <li>Criar rotina semanal consistente de publica&ccedil;&atilde;o</li>
+          <li>Transformar Stories no principal canal de relacionamento</li>
+          <li>Mostrar obras, detalhes, processos e diferenciais</li>
+          <li>Organizar o Feed como vitrine estrat&eacute;gica da marca</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02. OBJETIVO -->
+<section id="objetivo">
+  <div class="container">
+    <div class="section-label fade-up">02 &mdash; Prop&oacute;sito</div>
+    <h2 class="section-title fade-up">Objetivo da gest&atilde;o</h2>
+    <p class="section-body fade-up">
+      O objetivo n&atilde;o &eacute; simplesmente aumentar o n&uacute;mero de publica&ccedil;&otilde;es. &Eacute; fazer com que o Instagram da Lemavi trabalhe a favor da percep&ccedil;&atilde;o da marca.
+    </p>
+    <div class="pillars fade-up">
+      <div class="pillar"><div class="pillar-num">01</div><h4>Const&acirc;ncia</h4></div>
+      <div class="pillar"><div class="pillar-num">02</div><h4>Relacionamento</h4></div>
+      <div class="pillar"><div class="pillar-num">03</div><h4>Percep&ccedil;&atilde;o</h4></div>
+      <div class="pillar"><div class="pillar-num">04</div><h4>Oportunidade</h4></div>
+    </div>
+    <div class="objetivo-quote fade-up">
+      A proposta &eacute; manter uma presen&ccedil;a digital constante e bem apresentada, usando os Stories para relacionamento e proximidade, e o Feed para consolidar projetos, servi&ccedil;os, autoridade e qualidade do trabalho.
+    </div>
+  </div>
+</section>
+
+<!-- 03. ENTREGAS -->
+<section id="entregas">
+  <div class="container">
+    <div class="section-label fade-up">03 &mdash; Escopo</div>
+    <h2 class="section-title fade-up">Entregas mensais</h2>
+    <p class="section-body fade-up">
+      Tr&ecirc;s frentes de atua&ccedil;&atilde;o complementares para construir presen&ccedil;a digital de forma consistente e estrat&eacute;gica.
+    </p>
+    <div class="deliveries-grid">
+      <div class="delivery-card fade-up">
+        <div class="delivery-icon">&#128241;</div>
+        <h3>Stories</h3>
+        <div class="delivery-freq">Foco principal &middot; Di&aacute;rio</div>
+        <ul class="delivery-list">
+          <li>Bastidores e rotina da empresa</li>
+          <li>Obras em andamento e projetos finalizados</li>
+          <li>Antes e depois de ambientes</li>
+          <li>Materiais, acabamentos e detalhes</li>
+          <li>Marcenaria e m&oacute;veis planejados</li>
+          <li>Dicas de arquitetura e decora&ccedil;&atilde;o</li>
+          <li>Enquetes e recursos de intera&ccedil;&atilde;o</li>
+          <li>Conte&uacute;do comercial e chamadas para contato</li>
+        </ul>
+      </div>
+      <div class="delivery-card fade-up">
+        <div class="delivery-icon">&#128444;</div>
+        <h3>Feed</h3>
+        <div class="delivery-freq">3&times; por semana &middot; ~12 posts/m&ecirc;s</div>
+        <ul class="delivery-list">
+          <li>Segunda, quarta e sexta-feira</li>
+          <li>Projetos e portf&oacute;lio curado</li>
+          <li>Antes e depois estrat&eacute;gicos</li>
+          <li>Dicas e conte&uacute;do de autoridade</li>
+          <li>Servi&ccedil;os e diferenciais da Lemavi</li>
+          <li>Conte&uacute;do comercial planejado</li>
+        </ul>
+      </div>
+      <div class="delivery-card fade-up">
+        <div class="delivery-icon">&#127916;</div>
+        <h3>Reels</h3>
+        <div class="delivery-freq">At&eacute; 2 por m&ecirc;s</div>
+        <ul class="delivery-list">
+          <li>Edi&ccedil;&atilde;o dos v&iacute;deos</li>
+          <li>Roteiro quando o formato exigir</li>
+          <li>Estrutura&ccedil;&atilde;o para o Instagram</li>
+          <li>Publica&ccedil;&atilde;o preferencialmente aos fins de semana</li>
+          <li>Produ&ccedil;&atilde;o condicionada aos materiais disponibilizados</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04. FUNCIONAMENTO -->
+<section id="funcionamento">
+  <div class="container">
+    <div class="section-label fade-up">04 &mdash; Processo</div>
+    <h2 class="section-title fade-up">Funcionamento da gest&atilde;o</h2>
+    <p class="section-body fade-up" style="color:rgba(255,255,255,0.45)">
+      Os hor&aacute;rios de publica&ccedil;&atilde;o ser&atilde;o definidos ap&oacute;s an&aacute;lise dos Insights da conta, para identificar os momentos de maior atividade do p&uacute;blico da Lemavi.
+    </p>
+    <div class="flow fade-up">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <h4>Planejamento</h4>
+        <p>Calend&aacute;rio editorial e defini&ccedil;&atilde;o dos formatos e temas</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <h4>Cria&ccedil;&atilde;o</h4>
+        <p>Desenvolvimento dos conte&uacute;dos com identidade e qualidade</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <h4>Publica&ccedil;&atilde;o</h4>
+        <p>Postagem nos melhores hor&aacute;rios baseados em dados reais</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <h4>An&aacute;lise</h4>
+        <p>Acompanhamento dos Insights e ajuste de estrat&eacute;gia</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05. ACOMPANHAMENTO -->
+<section id="acompanhamento">
+  <div class="container">
+    <div class="section-label fade-up">05 &mdash; Resultados</div>
+    <h2 class="section-title fade-up">Acompanhamento mensal</h2>
+    <p class="section-body fade-up">
+      Ao final de cada m&ecirc;s, um resumo dos principais resultados e aprendizados do per&iacute;odo para orientar os pr&oacute;ximos conte&uacute;dos.
+    </p>
+    <div class="metrics-grid fade-up">
+      <div class="metric-card"><div class="metric-icon">&#128065;</div><h4>Visualiza&ccedil;&otilde;es e alcance</h4><p>Quantas pessoas viram os conte&uacute;dos</p></div>
+      <div class="metric-card"><div class="metric-icon">&#128172;</div><h4>Intera&ccedil;&otilde;es e engajamento</h4><p>Curtidas, coment&aacute;rios, compartilhamentos</p></div>
+      <div class="metric-card"><div class="metric-icon">&#128200;</div><h4>Crescimento de seguidores</h4><p>Indicador secund&aacute;rio de evolu&ccedil;&atilde;o</p></div>
+      <div class="metric-card"><div class="metric-icon">&#127916;</div><h4>Desempenho por formato</h4><p>Feed, Stories e Reels comparados</p></div>
+      <div class="metric-card"><div class="metric-icon">&#11088;</div><h4>Melhores conte&uacute;dos</h4><p>O que mais ressoou com o p&uacute;blico</p></div>
+      <div class="metric-card"><div class="metric-icon">&#129517;</div><h4>Direcionamentos</h4><p>Estrat&eacute;gia para o m&ecirc;s seguinte</p></div>
+    </div>
+    <div class="disclaimer fade-up">
+      <strong>Transpar&ecirc;ncia:</strong> Os resultados org&acirc;nicos n&atilde;o dependem exclusivamente da gest&atilde;o de conte&uacute;do. Por isso, esta proposta n&atilde;o estabelece promessas de n&uacute;mero de seguidores, alcance ou vendas. O compromisso est&aacute; na <strong>consist&ecirc;ncia, qualidade, planejamento e evolu&ccedil;&atilde;o</strong> da comunica&ccedil;&atilde;o.
+    </div>
+  </div>
+</section>
+
+<!-- 06. INVESTIMENTO -->
+<section id="investimento">
+  <div class="container">
+    <div class="section-label fade-up">06 &mdash; Valores</div>
+    <h2 class="section-title fade-up">Investimento</h2>
+    <p class="section-body fade-up">
+      Condi&ccedil;&atilde;o especial para in&iacute;cio da parceria, com valor diferenciado no per&iacute;odo inicial.
+    </p>
+    <div class="pricing-block fade-up">
+      <div class="price-card special">
+        <div class="badge">Condi&ccedil;&atilde;o especial</div>
+        <div class="price-tag">Per&iacute;odo inicial</div>
+        <div class="price-value">R$ 700</div>
+        <div class="price-period">por m&ecirc;s</div>
+        <div class="price-note">Valor especial para o in&iacute;cio da parceria, v&aacute;lido enquanto durar o per&iacute;odo inicial acordado entre as partes.</div>
+      </div>
+      <div class="price-card regular">
+        <div class="price-tag">Ap&oacute;s per&iacute;odo inicial</div>
+        <div class="price-value">R$ 900</div>
+        <div class="price-period">por m&ecirc;s</div>
+        <div class="price-note">Investimento mensal ap&oacute;s o t&eacute;rmino do per&iacute;odo especial de in&iacute;cio de parceria.</div>
+      </div>
+    </div>
+    <div class="incluso-title fade-up">O que est&aacute; inclu&iacute;do</div>
+    <div class="incluso-grid fade-up">
+      <div class="incluso-item"><span class="check">&#10003;</span> Stories: planejamento, cria&ccedil;&atilde;o e publica&ccedil;&atilde;o com foco em relacionamento</div>
+      <div class="incluso-item"><span class="check">&#10003;</span> Feed: 3 publica&ccedil;&otilde;es por semana (~12/m&ecirc;s)</div>
+      <div class="incluso-item"><span class="check">&#10003;</span> Reels: at&eacute; 2 por m&ecirc;s com edi&ccedil;&atilde;o e roteiro</div>
+      <div class="incluso-item"><span class="check">&#10003;</span> Calend&aacute;rio editorial e defini&ccedil;&atilde;o dos formatos</div>
+      <div class="incluso-item"><span class="check">&#10003;</span> An&aacute;lise de Insights e ajuste de hor&aacute;rios</div>
+      <div class="incluso-item"><span class="check">&#10003;</span> Relat&oacute;rio mensal de resultados e aprendizados</div>
+      <div class="incluso-item"><span class="check">&#10003;</span> Suporte para sugest&otilde;es, d&uacute;vidas e ideias</div>
+      <div class="incluso-item"><span class="check">&#10003;</span> Utiliza&ccedil;&atilde;o de fotos e v&iacute;deos fornecidos pela Lemavi</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROXIMO PASSO -->
+<section id="proximo">
+  <div class="container">
+    <div class="prox-inner">
+      <div class="section-label fade-up">Pr&oacute;ximo passo</div>
+      <h2 class="section-title fade-up">Pronto para come&ccedil;ar?</h2>
+      <p class="prox-text fade-up">
+        Com o acesso &agrave; conta, ser&aacute; realizada a an&aacute;lise inicial dos Insights e do hist&oacute;rico de conte&uacute;do para definir o primeiro calend&aacute;rio estrat&eacute;gico e os melhores hor&aacute;rios de publica&ccedil;&atilde;o.
+      </p>
+      <div class="prox-step fade-up">
+        <strong>O que constru&iacute;mos juntos</strong>
+        Uma presen&ccedil;a digital que, ao longo do tempo, fa&ccedil;a o perfil da Lemavi deixar de ser apenas um portf&oacute;lio e passar a funcionar como um ponto de contato, relacionamento, valida&ccedil;&atilde;o e constru&ccedil;&atilde;o de confian&ccedil;a.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Lemavi Arquitetura Integrada &nbsp;&middot;&nbsp; <span>Proposta personalizada</span> &nbsp;&middot;&nbsp; Agosto / 2026</p>
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
